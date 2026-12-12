@@ -73,10 +73,10 @@ class GamesController < ApplicationController
     piece = @game.pieces.find_by(position: from)
     raise ErrorMessages::CHEATING[:illegal_move] if illegal_move?(piece)
 
-    capture(@game.pieces.find_by(position: to))
+    captured = capture(@game.pieces.find_by(position: to))
     piece.update(position: to, has_moved?: true)
     @game.update(check: true) if @game.valid_moves(piece).include?(other_king.position)
-    MoveLog.create(game: @game, user: @game.current_player, a1_notation: "#{from}#{to}")
+    MoveLog.create(game: @game, user: @game.current_player, a1_notation: "#{from}#{captured}#{to}")
   end
 
   def illegal_move?(piece)
@@ -99,6 +99,7 @@ class GamesController < ApplicationController
     end
     @game.update(winner: @game.current_player) if piece.name == PieceCard::KING
     piece.destroy
+    'x'
   end
 
   def other_king
