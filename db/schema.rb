@@ -10,15 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_212033) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_231314) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "decks", force: :cascade do |t|
-    t.datetime "created_at", null: false
     t.string "name", null: false
-    t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_decks_on_user_id"
   end
 
@@ -30,11 +30,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_212033) do
   end
 
   create_table "games", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.integer "current_player_id", null: false
-    t.integer "guest_id", null: false
     t.integer "host_id", null: false
+    t.integer "guest_id", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "current_player_id", null: false
     t.integer "winner_id"
     t.boolean "check", default: false, null: false
   end
@@ -53,33 +53,35 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_212033) do
   end
 
   create_table "piece_cards", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.string "guest_symbol", null: false
-    t.string "host_symbol", null: false
-    t.integer "level", default: 1, null: false
     t.string "name"
-    t.integer "rank", default: 1, null: false
-    t.jsonb "rules", null: false
+    t.integer "level", default: 1, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "host_symbol", null: false
+    t.string "guest_symbol", null: false
+    t.jsonb "rules", null: false
+    t.integer "rank", default: 1, null: false
+    t.string "short_name", null: false
+    t.index ["short_name", "rank"], name: "index_piece_cards_on_short_name_and_rank", unique: true
   end
 
   create_table "pieces", force: :cascade do |t|
-    t.integer "game_id", null: false
-    t.boolean "has_moved?", default: false, null: false
     t.integer "piece_card_id"
     t.string "player", null: false
+    t.integer "game_id", null: false
     t.string "position", null: false
+    t.boolean "has_moved?", default: false, null: false
     t.index ["game_id", "position"], name: "index_pieces_on_game_id_and_position", unique: true
   end
 
   create_table "users", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.string "email", null: false
-    t.integer "level", default: 0, null: false
-    t.string "motto"
     t.string "name", null: false
+    t.string "email", null: false
     t.string "password_digest", null: false
+    t.string "motto"
+    t.integer "level", default: 0, null: false
     t.string "role", default: "User", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "upgrade_points", default: 0, null: false
     t.index ["email"], name: "index_users_on_email", unique: true

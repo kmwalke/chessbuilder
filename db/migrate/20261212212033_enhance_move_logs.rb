@@ -9,7 +9,7 @@ class EnhanceMoveLogs < ActiveRecord::Migration[8.1]
   end
 
   def down
-    add_column :move_logs, :a1_notation, :string, null: false
+    add_column :move_logs, :a1_notation, :string
     remove_column :move_logs, :from
     remove_column :move_logs, :to
     remove_column :move_logs, :piece
