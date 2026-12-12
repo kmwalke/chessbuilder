@@ -123,7 +123,7 @@ RSpec.feature 'Project' do
     #     iso.add(new Path([
     #       Point((j%2+i), j, 1),
     #       Point((j%2+i+1), j, 1),
-     #      Point((j%2+i+1), j+1, 1),
+    #      Point((j%2+i+1), j+1, 1),
     #       Point((j%2+i), j+1, 1)
     #     ]), tan);
     # }

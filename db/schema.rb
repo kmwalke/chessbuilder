@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_23_182350) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_212033) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,9 +42,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_23_182350) do
   create_table "move_logs", force: :cascade do |t|
     t.bigint "game_id", null: false
     t.bigint "user_id", null: false
-    t.string "a1_notation", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "from", null: false
+    t.string "to", null: false
+    t.string "piece", null: false
+    t.boolean "capture?", default: false, null: false
     t.index ["game_id"], name: "index_move_logs_on_game_id"
     t.index ["user_id"], name: "index_move_logs_on_user_id"
   end
