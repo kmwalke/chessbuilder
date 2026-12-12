@@ -266,19 +266,27 @@ table.move {
 
   tr {
     height: 12vw;
-  }
 
-  td {
-    opacity: 75%;
-    background-color: transparent !important;
-  }
+    td {
+      opacity: 75%;
+      background-color: transparent !important;
 
-  label {
-    box-shadow: 0 0 20px cornflowerblue inset;
-  }
+      label {
+        box-shadow: 0 0 20px cornflowerblue inset;
 
-  input[type="radio"]:checked + label {
-    box-shadow: 0 0 50px darkred inset;
+        span {
+          display: none;
+        }
+      }
+
+      input[type="radio"]:checked + label {
+        box-shadow: 0 0 50px darkgreen inset;
+
+        span {
+          display: block;
+        }
+      }
+    }
   }
 }
 
