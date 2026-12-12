@@ -99,6 +99,47 @@ RSpec.feature 'Project' do
     # watch for infinite loops
   end
 
+  it '3d view' do
+    skip('todo')
+    # https://jdan.github.io/isomer/
+    # https://jdan.github.io/isomer/playground/
+    # var Point  = Isomer.Point;
+    # var Path   = Isomer.Path;
+    # var Shape  = Isomer.Shape;
+    # var Vector = Isomer.Vector;
+    # var Color  = Isomer.Color;
+
+    # var iso = new Isomer(document.getElementById("canvas"));
+
+    # var tan = new Color(160, 60, 50);
+    # var brown = new Color(210, 180, 140);
+    # var black = new Color(0,0,0);
+    # var white = new Color(128,128,128);
+
+    # iso.add(Shape.Prism(Point.ORIGIN, 8, 8, 1), brown);
+
+    # for (let i = 0; i < 8; i=i+2) {
+    # for (let j = 0; j < 8; j=j+1) {
+    #     iso.add(new Path([
+    #       Point((j%2+i), j, 1),
+    #       Point((j%2+i+1), j, 1),
+     #      Point((j%2+i+1), j+1, 1),
+    #       Point((j%2+i), j+1, 1)
+    #     ]), tan);
+    # }
+    # }
+
+    # for (let i = 0; i < 8; i=i+1) {
+    #   iso.add(Shape.Pyramid(Point(i, 0, 1)).scale(Point(i+0.5,0.5,1), 0.5, 0.5, 1), black);
+    #   iso.add(Shape.Pyramid(Point(i, 1, 1)).scale(Point(i+0.5,1.5,1), 0.5, 0.5, 0.5), black);
+    # }
+
+    # for (let i = 0; i < 8; i=i+1) {
+    #   iso.add(Shape.Pyramid(Point(i, 7, 1)).scale(Point(i+0.5,7.5,1), 0.5, 0.5, 1), white);
+    #   iso.add(Shape.Pyramid(Point(i, 6, 1)).scale(Point(i+0.5,6.5,1), 0.5, 0.5, 0.5), white);
+    # }
+  end
+
   # Piece card
   # - Just the pieces
   # - name, move
