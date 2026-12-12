@@ -46,8 +46,12 @@ RSpec.feature 'Gameplay' do
     end
 
     describe 'logs the move' do
-      it 'notation' do
-        expect(game.reload.move_logs.last.a1_notation).to eq('d2d3')
+      it 'from' do
+        expect(game.reload.move_logs.last.a1_notation).to eq('d2')
+      end
+
+      it 'to' do
+        expect(game.reload.move_logs.last.a1_notation).to eq('d3')
       end
 
       it 'user' do

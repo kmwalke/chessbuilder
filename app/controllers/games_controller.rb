@@ -76,7 +76,7 @@ class GamesController < ApplicationController
     captured = capture(@game.pieces.find_by(position: to))
     piece.update(position: to, has_moved?: true)
     @game.update(check: true) if @game.valid_moves(piece).include?(other_king.position)
-    MoveLog.create(game: @game, user: @game.current_player, a1_notation: "#{from}#{captured}#{to}")
+    MoveLog.create(game: @game, user: @game.current_player, from:, to:, capture?: captured, piece: piece.name[0])
   end
 
   def illegal_move?(piece)
@@ -92,14 +92,14 @@ class GamesController < ApplicationController
   end
 
   def capture(piece)
-    return unless piece
+    return false unless piece
 
     if piece.name == PieceCard::PAWN
       @game.current_player.update(upgrade_points: @game.current_player.upgrade_points + 1)
     end
     @game.update(winner: @game.current_player) if piece.name == PieceCard::KING
     piece.destroy
-    'x'
+    true
   end
 
   def other_king
