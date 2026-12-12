@@ -91,6 +91,14 @@ RSpec.feature 'Project' do
     skip('todo')
   end
 
+  it 'refresh page after navigating away' do
+    skip('todo')
+    # https://codepen.io/calebnance/full/nXPaKN
+    # https://webdeasy.de/en/javascript-tab-change/
+    # refresh page whn navigating back IF it wasn't your turn
+    # watch for infinite loops
+  end
+
   # Piece card
   # - Just the pieces
   # - name, move
