@@ -76,7 +76,7 @@ class GamesController < ApplicationController
     captured = capture?(@game.pieces.find_by(position: to))
     piece.update(position: to, has_moved?: true)
     @game.update(check: true) if @game.valid_moves(piece).include?(other_king.position)
-    MoveLog.create(game: @game, user: @game.current_player, from:, to:, capture?: captured, piece: piece.name[0])
+    MoveLog.create(game: @game, user: @game.current_player, from:, to:, capture?: captured, piece: piece.short_name)
   end
 
   def illegal_move?(piece)

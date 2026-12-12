@@ -62,7 +62,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_231314) do
     t.jsonb "rules", null: false
     t.integer "rank", default: 1, null: false
     t.string "short_name", null: false
-    t.index ["short_name", "rank"], name: "index_piece_cards_on_short_name_and_rank", unique: true
   end
 
   create_table "pieces", force: :cascade do |t|
