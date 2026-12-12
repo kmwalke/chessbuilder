@@ -10,6 +10,7 @@ class MoveLog < ApplicationRecord
 
   def captured_char
     return '' unless capture?
+
     'x'
   end
 end
