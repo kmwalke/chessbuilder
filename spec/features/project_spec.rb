@@ -87,10 +87,6 @@ RSpec.feature 'Project' do
     # https://www.reddit.com/r/chess/comments/he6tmj/here_are_30_alternative_chess_pieces_as/
   end
 
-  it 'highlight the piece that just moved' do
-    skip('todo')
-  end
-
   it 'refresh page after navigating away' do
     skip('todo')
     # https://codepen.io/calebnance/full/nXPaKN
