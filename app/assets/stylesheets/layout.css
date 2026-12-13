@@ -258,6 +258,10 @@ table.board {
         cursor: pointer;
       }
     }
+
+    td.highlight {
+      box-shadow: 0 0 20px #ffff86 inset;
+    }
   }
 }
 

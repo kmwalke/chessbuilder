@@ -46,8 +46,16 @@ RSpec.feature 'Gameplay' do
     end
 
     describe 'logs the move' do
-      it 'notation' do
-        expect(game.reload.move_logs.last.a1_notation).to eq('d2d3')
+      it 'from' do
+        expect(game.reload.move_logs.last.from).to eq('d2')
+      end
+
+      it 'to' do
+        expect(game.reload.move_logs.last.to).to eq('d3')
+      end
+
+      it 'piece' do
+        expect(game.reload.move_logs.last.piece).to eq('P')
       end
 
       it 'user' do
@@ -55,7 +63,7 @@ RSpec.feature 'Gameplay' do
       end
 
       it 'and shows it' do
-        expect(page).to have_text("#{current_player.name}: d2d3")
+        expect(page).to have_text("#{current_player.name}: Pd3")
       end
     end
   end

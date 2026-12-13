@@ -16,7 +16,7 @@
           <% (1..game.board_width).each do |x| %>
             <% position = algebraic_notation(x, y) %>
             <% piece = game.pieces.find { |piece| piece.position == position } %>
-            <td title="<%= position %>" id="<%= position %>">
+            <td title="<%= position %>" id="<%= position %>" class="<%= highlight(game, position) %>">
               <% if piece %>
                 <%= form.label "#{position}_piece_select", piece.symbol %>
                 <% if movable?(game, piece) %>

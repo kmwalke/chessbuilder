@@ -1,6 +1,7 @@
 FactoryBot.define do
   factory :piece_card do
     sequence(:name) { |n| "Piece_Card_#{n}" }
+    sequence(:short_name) { |n| n }
     level { 1 }
     host_symbol { 'h' }
     guest_symbol { 'g' }

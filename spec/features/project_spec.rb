@@ -87,10 +87,6 @@ RSpec.feature 'Project' do
     # https://www.reddit.com/r/chess/comments/he6tmj/here_are_30_alternative_chess_pieces_as/
   end
 
-  it 'highlight the piece that just moved' do
-    skip('todo')
-  end
-
   it 'refresh page after navigating away' do
     skip('todo')
     # https://codepen.io/calebnance/full/nXPaKN
@@ -123,7 +119,7 @@ RSpec.feature 'Project' do
     #     iso.add(new Path([
     #       Point((j%2+i), j, 1),
     #       Point((j%2+i+1), j, 1),
-     #      Point((j%2+i+1), j+1, 1),
+    #      Point((j%2+i+1), j+1, 1),
     #       Point((j%2+i), j+1, 1)
     #     ]), tan);
     # }
