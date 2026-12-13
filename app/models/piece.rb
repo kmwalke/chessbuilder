@@ -7,6 +7,7 @@ class Piece < ApplicationRecord
   delegate :host_symbol, to: :piece_card
   delegate :move_vectors, to: :piece_card
   delegate :name, to: :piece_card
+  delegate :short_name, to: :piece_card
   delegate :rank, to: :piece_card
   delegate :rank_name, to: :piece_card
   delegate :start_positions, to: :piece_card

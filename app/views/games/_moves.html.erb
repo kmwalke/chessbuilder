@@ -3,8 +3,7 @@
   <ol reversed>
     <% @game.move_logs.order(created_at: :desc).each do |move| %>
     <li>
-      <%= move.user.name %>:
-      <%= move.a1_notation %>
+      <%= move %>
     </li>
     <% end %>
   </ol>
