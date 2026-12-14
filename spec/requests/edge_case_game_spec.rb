@@ -24,6 +24,16 @@ RSpec.describe 'Check' do
     end
   end
 
+  # I guess a solution would be to save "checking piece"
+  #  In this example, it would be the bishop
+  #  Then, in Games_controller, line 78, see if that piece's valid moves still includes the king
+  #  Then when moving out of check, clear the "checking piece"
+  #  Can there be multiple Checking Pieces at the same time???? Probably somehow
+
+
+  #  The real solution is to limit valid moves to things that move you out of check
+  #  That would have the advantage of being a checkmate detector
+  #    If no valid moves, then that is checkmate
   it 'sets check' do
     expect(game.reload.check).to be(true)
   end
