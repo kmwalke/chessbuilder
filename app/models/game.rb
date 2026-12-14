@@ -46,6 +46,13 @@ class Game < ApplicationRecord
     rules.each do |move_vector|
       moves = moves.union(calc_move_positions(piece, move_vector))
     end
+    if check
+      # check mode
+      # filter out moves that wouldn't remove check
+      # IF moves.count is 0, that's checkmate
+      # This sounds sooooo unperformant
+      # maybe add a "removes check" flag to each move above? That would prevent double looping
+    end
     moves.sort
   end
 

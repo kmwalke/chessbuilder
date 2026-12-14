@@ -30,6 +30,8 @@ RSpec.describe 'Check' do
   #  Then when moving out of check, clear the "checking piece"
   #  Can there be multiple Checking Pieces at the same time???? Probably somehow
 
+  # another solution is to loop through EVERY piece's valid moves every turn
+  # Double looping sucks
 
   #  The real solution is to limit valid moves to things that move you out of check
   #  That would have the advantage of being a checkmate detector
