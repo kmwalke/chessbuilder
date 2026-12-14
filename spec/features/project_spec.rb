@@ -34,13 +34,6 @@ RSpec.feature 'Project' do
       # got expected error
       # clicked destination , submit.  Knight dissapears, now the other player's turn
     end
-
-    it 'Brittle Check' do
-      skip('bug')
-      # Game gets into CHECK
-      # move a piece, but dont move out of check
-      # Game says not in CHECK, but king is still checked in fact
-    end
   end
 
   it 'performance pass' do
